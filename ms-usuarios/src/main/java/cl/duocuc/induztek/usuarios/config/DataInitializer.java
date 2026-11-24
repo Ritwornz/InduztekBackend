@@ -21,7 +21,6 @@ public class DataInitializer implements CommandLineRunner {
 			return;
 		}
 
-		// Hash SHA-256 de "Admin123", "Tecnico123" y "Cliente123"
 		Usuario admin = new Usuario();
 		admin.setNombre("Administrador Induztek");
 		admin.setCorreo("admin@induztek.cl");
