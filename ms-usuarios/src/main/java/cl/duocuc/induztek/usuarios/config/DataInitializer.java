@@ -11,6 +11,9 @@ public class DataInitializer implements CommandLineRunner {
 
 	private final UsuarioRepository usuarioRepository;
 
+	// Hash SHA-256 de "123456"
+	private static final String CLAVE_123456 = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92";
+
 	public DataInitializer(UsuarioRepository usuarioRepository) {
 		this.usuarioRepository = usuarioRepository;
 	}
@@ -21,30 +24,41 @@ public class DataInitializer implements CommandLineRunner {
 			return;
 		}
 
+		// ID 1: Administrador Induztek
 		Usuario admin = new Usuario();
 		admin.setNombre("Administrador Induztek");
 		admin.setCorreo("admin@induztek.cl");
-		admin.setPasswordHash("240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9");
+		admin.setPasswordHash(CLAVE_123456);
 		admin.setRol("ADMINISTRADOR");
 		admin.setActivo(true);
+		usuarioRepository.save(admin);
 
+		// ID 2: Carlos Sánchez (Técnico de terreno)
 		Usuario tecnico = new Usuario();
-		tecnico.setNombre("Carlos Técnico");
-		tecnico.setCorreo("carlos.tecnico@induztek.cl");
-		tecnico.setPasswordHash("240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9");
+		tecnico.setNombre("Carlos Sánchez");
+		tecnico.setCorreo("carlos.sanchez@induztek.cl");
+		tecnico.setPasswordHash(CLAVE_123456);
 		tecnico.setRol("TECNICO");
 		tecnico.setActivo(true);
-
-		Usuario cliente = new Usuario();
-		cliente.setNombre("Contacto Enel");
-		cliente.setCorreo("contacto@enel.cl");
-		cliente.setPasswordHash("240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9");
-		cliente.setRol("CLIENTE");
-		cliente.setActivo(true);
-		cliente.setEmpresa("Enel Generación");
-
-		usuarioRepository.save(admin);
 		usuarioRepository.save(tecnico);
+
+		// ID 3: Juan Pérez (Cliente supervisor)
+		Usuario cliente = new Usuario();
+		cliente.setNombre("Juan Pérez");
+		cliente.setCorreo("cliente.minera@induztek.cl");
+		cliente.setPasswordHash(CLAVE_123456);
+		cliente.setRol("CLIENTE");
+		cliente.setEmpresa("Minera Los Pelambres");
+		cliente.setActivo(true);
 		usuarioRepository.save(cliente);
+
+		// ID 4: Ángel Galdames (Administrador)
+		Usuario angel = new Usuario();
+		angel.setNombre("Ángel Galdames");
+		angel.setCorreo("angelgaldamesavello@gmail.com");
+		angel.setPasswordHash(CLAVE_123456);
+		angel.setRol("ADMINISTRADOR");
+		angel.setActivo(true);
+		usuarioRepository.save(angel);
 	}
 }

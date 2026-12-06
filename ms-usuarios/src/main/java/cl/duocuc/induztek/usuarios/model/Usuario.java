@@ -33,6 +33,18 @@ public class Usuario {
 	@Column(length = 150)
 	private String empresa;
 
+		@Column(length = 500)
+	private String fotoUrl;
+
+	public String getFotoUrl() {
+		return fotoUrl;
+	}
+
+	public void setFotoUrl(String fotoUrl) {
+		this.fotoUrl = fotoUrl;
+	}
+
+
 	public Long getId() {
 		return id;
 	}

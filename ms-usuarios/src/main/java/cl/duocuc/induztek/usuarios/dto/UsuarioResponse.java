@@ -8,17 +8,23 @@ public class UsuarioResponse {
 	private String rol;
 	private Boolean activo;
 	private String empresa;
+	private String fotoUrl;
 
 	public UsuarioResponse() {
 	}
 
 	public UsuarioResponse(Long id, String nombre, String correo, String rol, Boolean activo, String empresa) {
+		this(id, nombre, correo, rol, activo, empresa, null);
+	}
+
+	public UsuarioResponse(Long id, String nombre, String correo, String rol, Boolean activo, String empresa, String fotoUrl) {
 		this.id = id;
 		this.nombre = nombre;
 		this.correo = correo;
 		this.rol = rol;
 		this.activo = activo;
 		this.empresa = empresa;
+		this.fotoUrl = fotoUrl;
 	}
 
 	public Long getId() {
@@ -67,5 +73,13 @@ public class UsuarioResponse {
 
 	public void setEmpresa(String empresa) {
 		this.empresa = empresa;
+	}
+
+	public String getFotoUrl() {
+		return fotoUrl;
+	}
+
+	public void setFotoUrl(String fotoUrl) {
+		this.fotoUrl = fotoUrl;
 	}
 }

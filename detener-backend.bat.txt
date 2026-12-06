@@ -1,0 +1,17 @@
+@echo off
+chcp 65001 > nul
+title Induztek - Detener Backend
+color 0C
+
+echo =========================================================
+echo    INDUZTEK - DETENIENDO TODOS LOS SERVICIOS
+echo =========================================================
+echo.
+
+docker compose down
+
+echo.
+echo =========================================================
+echo    SERVICIOS DETENIDOS Y PUERTOS LIBERADOS
+echo =========================================================
+pause

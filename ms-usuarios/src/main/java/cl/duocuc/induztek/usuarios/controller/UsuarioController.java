@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-
+import org.springframework.web.bind.annotation.RequestParam;
 import cl.duocuc.induztek.usuarios.dto.UsuarioRequest;
 import cl.duocuc.induztek.usuarios.dto.UsuarioResponse;
 import cl.duocuc.induztek.usuarios.dto.UsuarioUpdateRequest;
@@ -61,4 +61,35 @@ public class UsuarioController {
 	public void eliminar(@PathVariable Long id) {
 		usuarioService.eliminar(id);
 	}
+		@PostMapping(value = "/{id}/foto", consumes = org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE)
+	public ResponseEntity<UsuarioResponse> subirFoto(
+			@PathVariable Long id,
+			@RequestParam("archivo") org.springframework.web.multipart.MultipartFile archivo) {
+		return ResponseEntity.ok(usuarioService.guardarFoto(id, archivo));
+	}
+
+	@GetMapping(value = "/fotos/{nombreArchivo}", produces = {org.springframework.http.MediaType.IMAGE_JPEG_VALUE, org.springframework.http.MediaType.IMAGE_PNG_VALUE})
+	public ResponseEntity<byte[]> obtenerFoto(@PathVariable String nombreArchivo) {
+		byte[] imagen = usuarioService.obtenerFoto(nombreArchivo);
+		return ResponseEntity.ok(imagen);
+	}
+
+		@PostMapping("/recuperar-clave/solicitar")
+	public ResponseEntity<java.util.Map<String, String>> solicitarRecuperacion(
+			@RequestBody java.util.Map<String, String> body) {
+		String email = body.get("email");
+		usuarioService.solicitarCodigoRecuperacion(email);
+		return ResponseEntity.ok(java.util.Map.of("mensaje", "Código generado y enviado"));
+	}
+
+	@PostMapping("/recuperar-clave/confirmar")
+	public ResponseEntity<java.util.Map<String, String>> confirmarRecuperacion(
+			@RequestBody java.util.Map<String, String> body) {
+		String email = body.get("email");
+		String codigo = body.get("codigo");
+		String nuevaPassword = body.get("nuevaPassword");
+		usuarioService.confirmarRecuperacion(email, codigo, nuevaPassword);
+		return ResponseEntity.ok(java.util.Map.of("mensaje", "Contraseña actualizada exitosamente"));
+	}
+
 }
